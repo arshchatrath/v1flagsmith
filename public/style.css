@@ -218,3 +218,4 @@ body[data-phase="done"] .mascot{z-index:15}
 @media(max-width:699px){#salary-ladder{gap:3px;font-size:12px}#salary-ladder li{padding:1px 2px}}
 /* Dim the art where text sits directly on it. */
 body:is([data-phase="intro"],[data-phase="landed"]) #pixel{filter:brightness(.55)}
+.results .play-again{display:block;width:100%;margin:22px 0 10px;animation:none}
