@@ -1,0 +1,16 @@
+{
+  "name": "Thapar Dive",
+  "words": 2515,
+  "krillion": 110,
+  "density": 4.3737574552683895,
+  "documents": [
+    "/llms.txt",
+    "/pricing.md",
+    "/models.md",
+    "/llms-full.txt"
+  ],
+  "languages": [
+    "en",
+    "zh"
+  ]
+}
