@@ -87,3 +87,9 @@ test('SSR SEO exposes an expandable guide, correct canonical and no crawler-spec
 test('public docs GET and HEAD are readable UTF-8 and not SPA HTML',async()=>{
   const s=(await service());for(const path of Object.keys(documents()))for(const method of ['GET','HEAD']){const r=await worker.fetch(new Request('http://localhost:3051'+path,{method}),s.env,{});assert.equal(r.status,200);assert.match(r.headers.get('Content-Type'),/text\/plain; charset=utf-8/);const body=await r.text();if(method==='HEAD')assert.equal(body,'');else{assert.ok(body.startsWith('# Thapar Dive'));assert.ok(!body.includes('<!doctype html>'));}}s.env.DB.close();
 });
+test('salary ladder and money pile follow the score',async()=>{
+  const{salaryFor,moneyFor,ctcText}=await import('../public/rules.mjs');
+  assert.deepEqual([0,75,150,375,600,700].map(ctcText),['₹20K','₹60K','₹1L','₹4L','₹10L','₹10L']);
+  assert.deepEqual([0,149,150,300,450,600,700].map(salaryFor),['₹20K','₹20K','₹1L','₹3L','₹5L','₹10L','₹10L']);
+  assert.ok(moneyFor(0)>=1);assert.ok(moneyFor(100)>moneyFor(10));
+});

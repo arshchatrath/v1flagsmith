@@ -10,6 +10,19 @@ Seven campus prompts a day (new set at midnight IST), 25 seconds each — the ra
 - **Deploy:** `vercel deploy --prod` (needs `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`, set by the Turso Vercel integration).
 - **Test:** `npm test`.
 
+## Backgrounds and Flagsmith experiment
+
+The ocean is covered by one of two pixel backgrounds (`public/pixel/`), chosen by the Flagsmith multivariate flag `background_theme`: control `library`, variation `campus` (key `campus`). Depth is shown as a salary ladder (₹20K, ₹1L, ₹3L, ₹5L, ₹10L) and a money pile grows after every question. Preview with `?bg=library` or `?bg=campus` (records nothing).
+
+| Metric | Aggregation (direction: increase) | Meaning |
+|---|---|---|
+| `question_answered` (primary) | Count | Questions answered before leaving |
+| `time_spent` | Sum | Seconds the page was visible, in 5s steps, up to 10 minutes |
+| `game_started` | Occurrence | Pressed start |
+| `game_completed` | Occurrence | Finished all 7 |
+
+Connect the warehouse first (Environment Settings > Warehouse > Flagsmith > Enable). The client-side environment key is hardcoded in `src/config.mjs`; no environment variable is needed. Without the flag everyone sees `library` and nothing is recorded.
+
 ---
 
 *Original OpenKrillion README follows.*

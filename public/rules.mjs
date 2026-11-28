@@ -16,6 +16,28 @@ export const BANDS = [
 export const ROUND_MS = 25000;
 export const PREVIEW_MS = 3000;
 export const ROUNDS = 7;
+export const SALARY_LADDER = [
+  { at: 0, salary: '₹20K' }, { at: 150, salary: '₹1L' }, { at: 300, salary: '₹3L' },
+  { at: 450, salary: '₹5L' }, { at: 600, salary: '₹10L' },
+];
+export const salaryLevel = score => SALARY_LADDER.findLastIndex(step => score >= step.at);
+export const salaryFor = score => SALARY_LADDER[Math.max(0, salaryLevel(score))].salary;
+// CTC offer: climbs in a straight line between rungs, so every scored answer raises it.
+const CTC_STEPS = [[0, 20000], [150, 100000], [300, 300000], [450, 500000], [600, 1000000]];
+export function ctcFor(score) {
+  const i = CTC_STEPS.findIndex(([at]) => at > score);
+  if (i < 0) return CTC_STEPS.at(-1)[1];
+  if (i === 0) return CTC_STEPS[0][1];
+  const [a, low] = CTC_STEPS[i - 1], [b, high] = CTC_STEPS[i];
+  return Math.round(low + (high - low) * (score - a) / (b - a));
+}
+export const rupees = value => !value ? `₹0` : value < 100000 ? `₹${Math.round(value / 1000)}K` : `₹${+(Math.floor(value / 10000) / 10).toFixed(1)}L`;
+export const ctcText = score => rupees(ctcFor(score));
+// Rupees one answer adds, on top of the score already earned.
+export const ctcGain = (before, score) => rupees(ctcFor(before + score) - ctcFor(before));
+export const scoreBefore = (results, i) => results.slice(0, i).reduce((s, r) => s + r.score, 0);
+// Money units dropped on the pile after one question: at least 1, so the pile grows every time.
+export const moneyFor = score => Math.max(1, Math.round(score / 10));
 export const bandFor = score => [...BANDS].reverse().find(b => score >= b.min) || BANDS[0];
 export const normalize = value => String(value).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
 // Daily puzzles roll over at midnight India time (IST has no DST).
@@ -51,5 +73,5 @@ export function matchAnswer(input, answers) {
 }
 export function shareText(day, results) {
   const score = results.reduce((s, r) => s + r.score, 0);
-  return `Thapar Dive #${day} 🦐\n${score}/700 · ${score * 10}m\n${results.map(r => TIERS[r.tier]?.emoji || '⬛').join('')}\nhttps://thapar-dive.vercel.app`;
+  return `Thapar Dive #${day} 🦐\nCTC offer ${ctcText(score)}\n${results.map(r => TIERS[r.tier]?.emoji || '⬛').join('')}\nhttps://thapar-dive.vercel.app`;
 }
