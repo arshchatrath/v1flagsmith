@@ -24,7 +24,7 @@ test('answer matching normalizes accents, uses known aliases and avoids short fu
   assert.equal(normalize('São Tomé & Príncipe'),'saotomeandprincipe');
   assert.equal(matchAnswer('bat',DEMO.prompts[0].answers).answer,'Cricket bat');
   assert.equal(matchAnswer('Hokey stick',DEMO.prompts[0].answers).correction,true);
-  for(const p of DEMO.prompts){const seen=new Map();for(const ans of p.answers)for(const w of [ans.answer,...ans.aliases]){const k=normalize(w),prev=seen.get(k);assert.ok(!prev||prev===ans.answer,`${p.id}: "${w}" matches both ${prev} and ${ans.answer}`);seen.set(k,ans.answer)}assert.equal(p.answers.length,20,p.id)}
+  for(const p of DEMO.prompts){const seen=new Map();for(const ans of p.answers)for(const w of [ans.answer,...ans.aliases]){const k=normalize(w),prev=seen.get(k);assert.ok(!prev||prev===ans.answer,`${p.id}: "${w}" matches both ${prev} and ${ans.answer}`);seen.set(k,ans.answer)}assert.ok(p.answers.length>=60,p.id)}
   assert.equal(matchAnswer('xyz',DEMO.prompts[3].answers),null);
   for(let day=-3;day<30;day++){const p=promptsForDay(day);assert.equal(new Set(p.map(q=>q.id)).size,7);assert.ok(p.every(q=>q.answers.some(a=>a.tier==='krillion')))}
   assert.equal(matchAnswer('zzzzzzzzzz',DEMO.prompts[0].answers),null);

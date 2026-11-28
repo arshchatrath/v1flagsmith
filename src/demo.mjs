@@ -4,6 +4,7 @@
 //   Tier 1 (10) → plankton · Tier 2 (20) → schooler · Tier 3 (30) → rare · Tier 4 (40) → deepcut · Tier 5 (50) → krillion
 // Players type free text: only the answer, its aliases and small typos (1–2 letters) are accepted,
 // so every answer lists the short forms people actually type.
+import { MORE } from './more-answers.mjs';
 const a = (answer, tier, aliases = []) => ({ answer, tier, aliases });
 const [T1, T2, T3, T4, T5] = ['plankton', 'schooler', 'rare', 'deepcut', 'krillion'];
 export const DEMO = {
@@ -81,5 +82,7 @@ export const DEMO = {
     ] },
   ],
 };
+// Append the extra slang / crude / weird answers from more-answers.mjs.
+for (const p of DEMO.prompts) for (const [tier, answer, ...aliases] of MORE[p.id] || []) p.answers.push(a(answer, tier, aliases));
 // Seven prompts for a given day number, cycling through the bank.
 export const promptsForDay = day => Array.from({ length: 7 }, (_, i) => DEMO.prompts[(((day - 1) * 3 + i) % DEMO.prompts.length + DEMO.prompts.length) % DEMO.prompts.length]);
