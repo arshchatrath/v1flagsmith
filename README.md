@@ -10,9 +10,30 @@ Seven campus prompts a day (new set at midnight IST), 25 seconds each — the ra
 - **Deploy:** `vercel deploy --prod` (needs `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`, set by the Turso Vercel integration).
 - **Test:** `npm test`.
 
-## Backgrounds and Flagsmith experiment
+## Setup
 
-The ocean is covered by one of two pixel backgrounds (`public/pixel/`), chosen by the Flagsmith multivariate flag `background_theme`: control `library`, variation `campus` (key `campus`). Depth is shown as a salary ladder (₹20K, ₹1L, ₹3L, ₹5L, ₹10L) and a money pile grows after every question. Preview with `?bg=library` or `?bg=campus` (records nothing).
+Needs Node.js 24 or newer. No account or secret is needed to run it locally.
+
+```sh
+git clone https://github.com/arshchatrath/v1flagsmith.git
+cd v1flagsmith
+npm ci
+npm run build
+npm run db:local
+npm run dev
+```
+
+Open `http://localhost:3051`. `npm test` runs the tests.
+
+## How we use Flagsmith
+
+We use a Flagsmith experiment to test which of two pixel backgrounds (`public/pixel/`) keeps people playing longer. The multivariate flag `background_theme` has control `library` and variation `campus`.
+
+- [`public/flags.mjs`](public/flags.mjs) gives each browser a random anonymous id and identifies it with Flagsmith.
+- `getExperimentFlag('background_theme')` returns the background and records the exposure.
+- [`public/app.mjs`](public/app.mjs) sends the metric events below.
+- If Flagsmith fails, or takes longer than 3 seconds, the player sees `library` and nothing is recorded. Automated browsers are excluded.
+- `?bg=library` or `?bg=campus` previews a background and records nothing.
 
 | Metric | Aggregation (direction: increase) | Meaning |
 |---|---|---|
@@ -21,11 +42,19 @@ The ocean is covered by one of two pixel backgrounds (`public/pixel/`), chosen b
 | `game_started` | Occurrence | Pressed start |
 | `game_completed` | Occurrence | Finished all 7 |
 
-Connect the warehouse first (Environment Settings > Warehouse > Flagsmith > Enable). The client-side environment key is hardcoded in `src/config.mjs`; no environment variable is needed. Without the flag everyone sees `library` and nothing is recorded.
+### Run the experiment in your own Flagsmith project
+
+1. Connect the warehouse first: Environment Settings > Warehouse > Flagsmith > Enable.
+2. Create the multivariate feature `background_theme` and enable it: control value `library`, one variation with value `campus` and key `campus`.
+3. Create the four metrics above.
+4. Create an experiment on `background_theme` with those metrics, set the traffic split, and start it.
+5. Replace `flagsmithKey` in [`src/config.mjs`](src/config.mjs) with your environment's client-side key, then run `npm run build`.
+
+Depth is shown as a salary ladder (₹20K, ₹1L, ₹3L, ₹5L, ₹10L), and a money pile grows after every question.
 
 ---
 
-*Original OpenKrillion README follows.*
+*Original OpenKrillion README follows. Its setup and deploy steps describe the upstream project.*
 
 # OpenKrillion 🦐
 
