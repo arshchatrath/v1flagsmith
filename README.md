@@ -1,6 +1,6 @@
 # Thapar Dive 🦐
 
-A Krillion-style daily rare-answer trivia game for Thapar Institute (TIET, Patiala). Play at **[thapar-dive.vercel.app](https://thapar-dive.vercel.app)**.
+Krillion-style daily rare-answer trivia game for Thapar Institute (TIET, Patiala). Play at **[thapar-dive.vercel.app](https://thapar-dive.vercel.app)**.
 
 Seven campus prompts a day (new set at midnight IST), 25 seconds each — the rarer your answer, the deeper you dive. Forked from [OpenKrillion](https://github.com/VulcanEon/openkrillion.com-service) (MIT).
 
